@@ -67,39 +67,59 @@ public class BookingApp {
         }
     }
 
-    private static void bookSeats() {
+           private static void bookSeats() {
         viewSeats();
-        System.out.println("\nEnter seat number to book (0 to cancel): ");
-        String seatInput = scanner.nextLine().trim().toUpperCase();
+        boolean keepBooking = true;
 
-        if (seatInput.equals("0")) return;
+        while (keepBooking) {
+            System.out.print("\nEnter seat number to book (0 to cancel): ");
+            String seatInput = scanner.nextLine().trim().toUpperCase();
 
-        
-        int index = findSeatIndex(seatInput);
-        if (index == -1) {
-            System.out.println("Seat '" + seatInput + "' does not exist.");
-            return;
-        }
+            if (seatInput.equals("0")) {
+                System.out.println("Booking cancelled.");
+                return; 
+            }
 
-        Seat chosen = seats[index];
+            int index = findSeatIndex(seatInput);
+            
+            if (index == -1) {
+                System.out.println("Seat '" + seatInput + "' does not exist. Please try again.");
+                continue;
+            }
 
-       
-        Bookable bookable = chosen;
+            Seat chosen = seats[index];
+            Bookable bookable = chosen;
 
-        if (!bookable.isAvailable()) {
-            System.out.println("Seat " + seatInput + " is already booked.");
-            return;
-        }
+            if (!bookable.isAvailable()) {
+                System.out.println("Seat " + seatInput + " is already booked. Please try again.");
+                continue;
+            }
 
-        
-        if (bookable.book()) {
-           double total = chosen.getPrice();
-            printSummary(chosen, total);
-        } else {
-            System.out.println("Booking failed. Try again.");
+            // KINI ANG CONFIRMATION
+            System.out.print("Are you sure you want to book seat " + seatInput + "? (Y/N): ");
+            String confirm = scanner.nextLine().trim().toUpperCase();
+
+            if (confirm.equals("Y")) {
+                if (bookable.book()) {
+                    double total = chosen.getPrice();
+                    printSummary(chosen, total);
+                    
+                    // KINI ANG PANGUTANA KUNG GUSTO PA MAG-ADD
+                    System.out.print("Do you want to book another seat? (Y/N): ");
+                    String another = scanner.nextLine().trim().toUpperCase();
+                    
+                    if (!another.equals("Y")) {
+                        keepBooking = false; // Dili na mo-loop, balik sa main menu
+                    } else {
+                        viewSeats(); // Ipakita balik ang listahan kung gusto mag-book usab
+                    }
+                }
+            } else {
+                System.out.println("Booking for seat " + seatInput + " was cancelled. Please choose another seat.");
+                continue; // Balik sa simula ng loop (pangayo balik ug seat)
+            }
         }
     }
-
     private static int findSeatIndex(String seatNumber) {
         for (int i = 0; i < seats.length; i++) {
             if (seats[i].getSeatNumber().equalsIgnoreCase(seatNumber)) {
