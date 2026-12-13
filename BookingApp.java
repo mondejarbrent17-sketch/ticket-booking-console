@@ -2,7 +2,6 @@ import java.util.Scanner;
 
 public class BookingApp {
 
-   
     private static Seat[] seats = new Seat[10];
     private static Scanner scanner = new Scanner(System.in);
 
@@ -32,7 +31,6 @@ public class BookingApp {
         scanner.close();
     }
 
-   
     private static void loadSampleData() {
         String event = "UAAP Finals Game 3";
         String date = "2026-12-15 6:00 PM";
@@ -61,13 +59,12 @@ public class BookingApp {
         System.out.printf("%-5s %-10s %-10s %s%n", "No.", "Type", "Status", "Price");
         System.out.println("--------------------------------------------");
 
-        
         for (Seat seat : seats) {
             seat.displayInfo();
         }
     }
 
-           private static void bookSeats() {
+    private static void bookSeats() {
         viewSeats();
         boolean keepBooking = true;
 
@@ -95,8 +92,7 @@ public class BookingApp {
                 continue;
             }
 
-            // KINI ANG CONFIRMATION
-                        // KINI ANG CONFIRMATION
+            // CONFIRMATION
             String confirm = "";
             while (true) {
                 System.out.print("Are you sure you want to book seat " + seatInput + "? (Y/N): ");
@@ -108,35 +104,27 @@ public class BookingApp {
                 }
             }
 
-                        if (confirm.equals("Y")) {
+            if (confirm.equals("Y")) {
                 if (bookable.book()) {
                     double total = chosen.getPrice();
                     printSummary(chosen, total);
                     
-                    // KINI ANG PANGUTANA KUNG GUSTO PA MAG-ADD
-                    String another = "";
-                    while (true) {
-                        System.out.print("Do you want to book another seat? (Y/N): ");
-                        another = scanner.nextLine().trim().toUpperCase();
-                        if (another.equals("Y") || another.equals("N")) {
-                            break; // Kagawas sa loop kung sakto ang gi-type
-                        } else {
-                            System.out.println("Please enter Y for yes and N for no.");
-                        }
-                    }
+                    System.out.print("Do you want to book another seat? (Y/N): ");
+                    String another = scanner.nextLine().trim().toUpperCase();
                     
                     if (!another.equals("Y")) {
-                        keepBooking = false; // Dili na mo-loop, balik sa main menu
+                        keepBooking = false; 
                     } else {
-                        viewSeats(); // Ipakita balik ang listahan kung gusto mag-book usab
+                        viewSeats(); 
                     }
                 }
             } else {
                 System.out.println("Booking for seat " + seatInput + " was cancelled. Please choose another seat.");
-                continue; // Balik sa simula ng loop (pangayo balik ug seat)
+                continue; 
             }
         }
     }
+
     private static int findSeatIndex(String seatNumber) {
         for (int i = 0; i < seats.length; i++) {
             if (seats[i].getSeatNumber().equalsIgnoreCase(seatNumber)) {
@@ -158,7 +146,6 @@ public class BookingApp {
         System.out.println("===========================");
     }
 
-   
     private static int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
