@@ -96,17 +96,34 @@ public class BookingApp {
             }
 
             // KINI ANG CONFIRMATION
-            System.out.print("Are you sure you want to book seat " + seatInput + "? (Y/N): ");
-            String confirm = scanner.nextLine().trim().toUpperCase();
+                        // KINI ANG CONFIRMATION
+            String confirm = "";
+            while (true) {
+                System.out.print("Are you sure you want to book seat " + seatInput + "? (Y/N): ");
+                confirm = scanner.nextLine().trim().toUpperCase();
+                if (confirm.equals("Y") || confirm.equals("N")) {
+                    break;
+                } else {
+                    System.out.println("Please enter Y for yes and N for no.");
+                }
+            }
 
-            if (confirm.equals("Y")) {
+                        if (confirm.equals("Y")) {
                 if (bookable.book()) {
                     double total = chosen.getPrice();
                     printSummary(chosen, total);
                     
                     // KINI ANG PANGUTANA KUNG GUSTO PA MAG-ADD
-                    System.out.print("Do you want to book another seat? (Y/N): ");
-                    String another = scanner.nextLine().trim().toUpperCase();
+                    String another = "";
+                    while (true) {
+                        System.out.print("Do you want to book another seat? (Y/N): ");
+                        another = scanner.nextLine().trim().toUpperCase();
+                        if (another.equals("Y") || another.equals("N")) {
+                            break; // Kagawas sa loop kung sakto ang gi-type
+                        } else {
+                            System.out.println("Please enter Y for yes and N for no.");
+                        }
+                    }
                     
                     if (!another.equals("Y")) {
                         keepBooking = false; // Dili na mo-loop, balik sa main menu
